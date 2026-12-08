@@ -1,0 +1,14 @@
+{
+  "name": "vetco-pet-follow-up-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deterministic, safety-first VetCo follow-up demo based on the repository ADRs.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

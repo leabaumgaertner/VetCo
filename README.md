@@ -2,7 +2,7 @@
 
 VetCo is a safety-first follow-up system for pets after procedures and during ongoing conditions. It combines structured care plans, owner check-ins, warning-sign detection, and veterinary-staff handoff into one auditable care journey.
 
-> **Repository status:** architecture and domain foundation. This repository currently captures the vocabulary and key architectural decisions that should guide implementation.
+> **Repository status:** runnable demo. The implementation is intentionally dependency-light and uses deterministic in-memory mock data so the final task can be demonstrated locally without external services.
 
 ## The idea in one picture
 
@@ -135,6 +135,34 @@ The architecture decisions are documented as ADRs:
 
 ## Current scope
 
-This repository intentionally focuses on the domain language and architectural guardrails. Implementation details such as services, APIs, persistence, integrations, deployment, and test commands should be added as those components are introduced.
+The repository now includes a small Node.js web application in addition to the domain language and architectural guardrails. It is a demo rather than a production clinical system: data resets in memory when the process restarts, and the AI/scheduling integrations are mocked.
+
+## Run the demo locally
+
+Prerequisite: Node.js 20 or newer.
+
+```bash
+npm install
+npm test
+npm start
+```
+
+Open [http://localhost:3000](http://localhost:3000). `npm run dev` is an alias for `npm start`.
+
+The automated suite contains 18 tests covering the domain rules, idempotency, audit metadata, safe fallback, authorization guards, and the HTTP request handler.
+
+## Demo walkthrough
+
+1. Start on **Owner experience**. The identity gate shows Luna and Milo but no pet-specific questions.
+2. Confirm Luna, select either the post-operative or diabetes Follow-up, then submit a routine observation. Optionally attach mock Photo Evidence and the bounded mock AI interpretation.
+3. Use **Possible warning** and submit text containing `redness`, `swelling`, `not eating`, or `vomit`. Open **Staff control room** to review the escalation and take control, pause, resolve, or further escalate it.
+4. Use **Urgent + fallback** and submit `bleeding` or `collapsed`. The normal Follow-up is bypassed; the urgent route is shown as uncertain and the safe fallback is visible.
+5. Use **Plan conflict** to see incompatible active guidance held for staff rather than silently prioritized.
+6. Use **Scheduling uncertain**, create the optional appointment handoff from the staff view, then explicitly confirm it in the Owner view. The result remains `pending/unknown`; the UI never claims an appointment is booked.
+7. Open **Pet-care Record** to inspect structured outcomes, linked supporting context, policy state, and append-only audit entries.
+
+All scenarios are mock data. Clinical decisions remain with authorized Nurses and Veterinarians.
+
+The demo server uses a fixed server-side mock session for Alex and Nurse Nora in place of a real identity provider. This keeps the example safe to run locally while leaving the authentication boundary explicit for a production implementation.
 
 When extending the system, keep the glossary and ADRs in sync with behavior. In particular, preserve the distinction between owner-provided evidence, agent interpretation, clinician-authored rules, and veterinary decisions.

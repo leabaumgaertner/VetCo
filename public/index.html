@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="VetCo safety-first pet follow-up demo" />
+    <title>VetCo · Pet follow-up control room</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark">V</span><span><strong>VetCo</strong><small>Pet follow-up control room</small></span></div>
+        <div class="topbar-meta"><span class="live-dot"></span> Demo workspace <span class="divider"></span> Structured record is authoritative</div>
+      </header>
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow">Safety-first follow-up</p>
+            <h1>One care journey.<br /><em>Human control at every turn.</em></h1>
+            <p class="hero-copy">A runnable demo of versioned care plans, owner check-ins, rule-based warning detection, and auditable veterinary handoff.</p>
+          </div>
+          <div class="hero-note"><span class="shield">✦</span><div><strong>AI is bounded</strong><p>It can interpret language and summarize context. Clinician-authored rules control severity, routing, and allowed actions.</p></div></div>
+        </section>
+
+        <section class="scenario-strip" aria-label="Demo scenarios">
+          <div class="section-label"><span>RUN A SCENARIO</span><small>Reset the in-memory record and start at the identity gate</small></div>
+          <div class="scenario-buttons">
+            <button class="scenario active" data-scenario="routine"><span class="scenario-icon green">✓</span><span><strong>Routine recovery</strong><small>Normal plan progression</small></span></button>
+            <button class="scenario" data-scenario="warning"><span class="scenario-icon amber">!</span><span><strong>Possible warning</strong><small>Nurse review required</small></span></button>
+            <button class="scenario" data-scenario="urgent-fallback"><span class="scenario-icon red">↯</span><span><strong>Urgent + fallback</strong><small>Route unavailable</small></span></button>
+            <button class="scenario" data-scenario="conflict"><span class="scenario-icon purple">⇄</span><span><strong>Plan conflict</strong><small>No silent choice</small></span></button>
+            <button class="scenario" data-scenario="scheduling-uncertain"><span class="scenario-icon blue">↗</span><span><strong>Scheduling uncertain</strong><small>No booking claim</small></span></button>
+          </div>
+        </section>
+
+        <nav class="view-tabs" aria-label="Workspace view">
+          <button class="tab active" data-view="owner">Owner experience <span>01</span></button>
+          <button class="tab" data-view="staff">Staff control room <span id="escalation-count">00</span></button>
+          <button class="tab" data-view="record">Pet-care Record <span>Σ</span></button>
+        </nav>
+
+        <section id="view-owner" class="view"></section>
+        <section id="view-staff" class="view hidden"></section>
+        <section id="view-record" class="view hidden"></section>
+      </main>
+      <footer><span>VetCo demo · mock data only</span><span>Clinical decisions remain with veterinary staff</span></footer>
+    </div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
