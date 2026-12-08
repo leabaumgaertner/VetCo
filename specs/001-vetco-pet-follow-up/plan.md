@@ -1,53 +1,55 @@
-# Implementation Plan: [FEATURE]
+# Implementation Plan: Unified Pet Follow-up System
 
-**Branch**: `[###-feature-name]` | **Date**: 2026-12-08 | **Spec**: [link]
+**Branch**: `main` | **Date**: 2026-12-08 | **Spec**: [spec.md](spec.md)
 
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
-
-**Note**: This template is filled in by the `$speckit-plan` command; its definition describes the execution workflow.
+**Input**: Feature specification from `specs/001-vetco-pet-follow-up/spec.md`
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+VetCo needs one unified follow-up experience for post-operative recovery and chronic-condition monitoring. The plan separates deterministic care-plan orchestration and clinician-authored Clinical Rules from bounded AI assistance, keeps structured Pet-care Records authoritative, and makes identity, escalation, human control, auditability, consent, retention, idempotency, and failure-safe behavior explicit. Owner Check-ins, veterinary-staff Escalations, and optional appointment scheduling are specified as technology-neutral contracts.
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
+**Language/Version**: Not selected; the repository has no implementation language constraint.
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Primary Dependencies**: No vendors, frameworks, or libraries selected; capability boundaries are documented in `contracts/`.
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Storage**: A structured Pet-care Record is the source of truth; physical storage technology is deferred.
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Testing**: Contract, state-transition, safety-boundary, audit, idempotency, consent/retention, and failure-injection validation; test tooling is deferred.
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Target Platform**: Not selected; owner, staff, and scheduling interactions are described by observable behavior.
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Project Type**: Domain workflow and integration design for a follow-up system; no runtime implementation exists in this repository.
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Performance Goals**: No numeric target is established. Urgent concerns must bypass normal follow-up and enter the configured urgent route without waiting for an ordinary Check-in step; implementation-specific service targets must be set before build.
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Constraints**: Clinical decisions remain with veterinary staff; clinician-authored rules control severity/routing; Pet identity is confirmed before sensitive interactions; structured records are authoritative; conversations/photos are supporting context; consent, authentication, contact preferences, retention, deletion, auditability, idempotency, and safe failure are mandatory.
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
-
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Scale/Scope**: One unified agent, Customers with multiple Pets, concurrent post-operative and chronic-condition Follow-ups, scheduled and Owner-initiated Check-ins, response/photo collection, Warning Sign detection, staff Escalations, and optional Owner-confirmed appointment handoff. Deployment scale is not specified.
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+### Pre-research gate
+
+- **PASS — Domain language**: The specification and design use the glossary terms and preserve Customer/Owner/Pet and Warning Sign/diagnosis distinctions.
+- **PASS — Clinical safety**: AI is bounded to interpretation/summarization/flagging; clinician-authored Clinical Rules determine severity and routing; staff retain clinical decisions.
+- **PASS — Deterministic workflow**: The plan assigns activation, scheduling, state transitions, conflict handling, and safety-critical actions to the care-plan orchestrator.
+- **PASS — Structured source of truth**: The design makes the Pet-care Record authoritative and links conversations/photos as supporting context.
+- **PASS — Identity and privacy**: Identity confirmation, authorization, consent, contact preferences, retention, and deletion are explicit requirements and data-model concerns.
+- **PASS — Failure-safe behavior**: Urgent bypass, safe fallback, state preservation, explicit uncertainty, and idempotent retries are required.
+- **PASS — Technology neutrality**: No framework, language, database, vendor, or deployment choice is introduced without repository support.
+
+No gate violations require a complexity exception.
 
 ## Project Structure
 
 ### Documentation (this feature)
 
 ```text
-specs/[###-feature]/
+specs/001-vetco-pet-follow-up/
 ├── plan.md              # This file ($speckit-plan command output)
 ├── research.md          # Phase 0 output ($speckit-plan command)
 ├── data-model.md        # Phase 1 output ($speckit-plan command)
@@ -56,52 +58,61 @@ specs/[###-feature]/
 └── tasks.md             # Phase 2 output ($speckit-tasks command - NOT created by $speckit-plan)
 ```
 
-### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
+### Repository layout
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+VetCo/
+├── GLOSSARY.md
+├── docs/
+│   └── adr/
+│       ├── 0001-unified-follow-up-agent.md
+│       ├── 0002-clinical-safety-and-human-escalation.md
+│       ├── 0003-versioned-care-plans-and-explicit-follow-up-state.md
+│       └── 0004-use-structured-care-records-with-auditable-supporting-context.md
+└── specs/
+    └── 001-vetco-pet-follow-up/
+        ├── plan.md
+        ├── research.md
+        ├── data-model.md
+        ├── quickstart.md
+        ├── contracts/
+        └── checklists/
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: The repository is currently documentation-only, so this plan does not invent application source directories or a technology-specific layering model. The planning boundary is the feature directory above, with domain entities in `data-model.md`, observable interactions in `contracts/`, and acceptance validation in `quickstart.md`. A future implementation may introduce source and test directories only after selecting its runtime and integration strategy; that choice must preserve the documented domain and safety boundaries.
+
+## Design sequence
+
+1. Establish the structured Pet-care Record, identity/authorization checks, and immutable Care Plan/Clinical Rule version references.
+2. Implement deterministic orchestration for activation, scheduling, scheduled/Owner-initiated Check-ins, explicit Follow-up state, and multiple-plan conflict handling.
+3. Add bounded owner interaction for structured responses and Photo Evidence, preserving provenance and supporting-context links.
+4. Apply clinician-authored rules to produce routine, Warning Sign, urgent, conflict, or uncertain outcomes without autonomous clinical decisions.
+5. Add durable Escalations, urgent bypass, staff acknowledgement/control actions, safe fallbacks, and complete audit entries.
+6. Add optional Owner-confirmed Appointment Handoff with reconciliation and duplicate-safe retry behavior.
+7. Validate consent, contact preferences, retention/deletion policy enforcement, failure injection, and end-to-end scenarios from `quickstart.md`.
+
+No implementation code, migrations, or `tasks.md` are part of this plan artifact set.
+
+## Design artifacts
+
+- [research.md](research.md) resolves technology and integration unknowns without selecting an implementation stack.
+- [data-model.md](data-model.md) defines entities, relationships, states, and validation rules.
+- [owner-follow-up.md](contracts/owner-follow-up.md) defines the owner interaction boundary.
+- [staff-escalation.md](contracts/staff-escalation.md) defines human escalation and staff-control behavior.
+- [appointment-handoff.md](contracts/appointment-handoff.md) defines explicit confirmation and scheduling outcomes.
+- [quickstart.md](quickstart.md) defines acceptance scenarios and required validation evidence.
+
+## Constitution Check — post-design
+
+- **PASS — Domain language**: All artifacts use glossary terms and avoid equating Warning Signs with diagnoses or Customer with Owner.
+- **PASS — Clinical safety**: `contracts/owner-follow-up.md` and `contracts/staff-escalation.md` prohibit autonomous diagnosis, prescription, treatment change, dismissal, and model-selected severity.
+- **PASS — Deterministic workflow**: `data-model.md` and the design sequence separate Care Plan Version, Follow-up, Clinical Rule, and explicit states; active-plan conflicts route to staff.
+- **PASS — Structured source of truth**: `data-model.md` makes Pet-care Record authoritative and models supporting context separately.
+- **PASS — Identity and privacy**: Owner Authorization, identity-pending states, consent/contact policy, retention, and deletion are represented.
+- **PASS — Failure-safe behavior**: Contracts require stable operation identities, reconciliation, uncertain outcomes, urgent fallback, and no false delivery/review/booking claims.
+- **PASS — Technology neutrality**: The plan contains no unapproved implementation stack or vendor selection.
+
+No post-design gate failures or justified violations remain.
 
 ## Complexity Tracking
 
@@ -109,5 +120,4 @@ directories captured above]
 
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| None | No constitution violations identified. | No complexity exception required. |
